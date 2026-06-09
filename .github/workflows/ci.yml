@@ -1,0 +1,30 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validar-site:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar index.html
+        run: |
+          if [ ! -f site/index.html ]; then
+            echo "Arquivo index.html não encontrado!"
+            exit 1
+          fi
+
+      - name: Upload Artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
